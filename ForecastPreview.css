@@ -1,0 +1,310 @@
+/* 
+ * ForecastPreview.css
+ * White-theme forecast chart + table — matches Image 2
+ */
+
+/* ── Layout ──────────────────────────────────────── */
+.fp-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Card ────────────────────────────────────────── */
+.fp-card {
+  background: #ffffff;
+  border: 1.5px solid #e8edf3;
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.fp-card--table {
+  padding-bottom: 8px;
+}
+
+/* ── Card header ─────────────────────────────────── */
+.fp-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fp-card__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 3px;
+  line-height: 1.2;
+}
+
+.fp-card__sub {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ── View-by selector ───────────────────────────── */
+.fp-viewby {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.fp-select {
+  padding: 5px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.fp-select:focus {
+  border-color: #3b82f6;
+}
+
+/* ── Custom tooltip ───────────────────────────────── */
+.fp-tooltip {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  font-size: 12px;
+  min-width: 140px;
+}
+
+.fp-tooltip__label {
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+.fp-tooltip__row {
+  margin: 2px 0;
+  font-size: 12px;
+}
+
+/* ── Empty state ─────────────────────────────────── */
+.fp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.fp-empty__icon {
+  font-size: 36px;
+}
+
+/* ── Table ───────────────────────────────────────── */
+.fp-table-wrap {
+  overflow-x: auto;
+}
+
+.fp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #334155;
+}
+
+.fp-table thead tr {
+  border-bottom: 1.5px solid #f1f5f9;
+}
+
+.fp-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.fp-table__row {
+  border-bottom: 1px solid #f8fafc;
+  transition: background 0.15s;
+}
+
+.fp-table__row:last-child {
+  border-bottom: none;
+}
+
+.fp-table__row:hover {
+  background: #f8fafc;
+}
+
+.fp-table td {
+  padding: 12px 12px;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+/* ── Badge ───────────────────────────────────────── */
+.fp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.fp-badge--completed {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+/* ── Icon button ──────────────────────────────────── */
+.fp-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.fp-icon-btn:hover {
+  background: #f1f5f9;
+}
+
+/* ── Link button ─────────────────────────────────── */
+.fp-link-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  color: #2563eb;
+  font-weight: 600;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.fp-link-btn:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* ── No data ─────────────────────────────────────── */
+.fp-no-data {
+  font-size: 13px;
+  color: #94a3b8;
+  text-align: center;
+  padding: 32px 0;
+}
+
+/*
+ * ForecastPreview.css  (v2)
+ * White-theme — 2×2 chart grid
+ */
+
+.fp-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── 2×2 grid ────────────────────────────────────── */
+.fp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .fp-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Chart card ───────────────────────────────────── */
+.fp-chart-card {
+  background: #ffffff;
+  border: 1.5px solid #e8edf3;
+  border-radius: 16px;
+  padding: 20px 20px 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.fp-chart-card:hover {
+  box-shadow: 0 6px 20px rgba(37,99,235,.09);
+  border-color: #c7d9f8;
+}
+
+.fp-chart-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.fp-chart-card__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 1px;
+}
+
+.fp-chart-card__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 2px;
+}
+
+.fp-chart-card__sub {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ── Tooltip ─────────────────────────────────────── */
+.fp-tooltip {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.10);
+  font-size: 12px;
+  min-width: 130px;
+}
+
+.fp-tooltip__label {
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+.fp-tooltip__row {
+  margin: 2px 0;
+  font-size: 12px;
+  color: inherit;
+}
