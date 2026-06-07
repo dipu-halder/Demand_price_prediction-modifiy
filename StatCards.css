@@ -1,0 +1,99 @@
+/*
+ * StatCards.css
+ * White-theme stat card grid — matches Image 1 layout
+ */
+
+/* ── Grid ───────────────────────────────────────── */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 1024px) {
+  .stat-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .stat-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Card base ──────────────────────────────────── */
+.stat-card {
+  background: #ffffff;
+  border: 1.5px solid #e8edf3;
+  border-radius: 14px;
+  padding: 20px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: transparent;
+  border-radius: 14px 14px 0 0;
+  transition: background 0.3s;
+}
+
+.stat-card:hover {
+  box-shadow: 0 6px 20px rgba(37,99,235,0.10);
+  border-color: #c7d9f8;
+  transform: translateY(-2px);
+}
+
+/* ── Accent (predicted demand card) ────────────── */
+.stat-card--accent {
+  border-color: #bfdbfe;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+}
+
+.stat-card--accent::before {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+}
+
+.stat-card--accent .stat-card__value {
+  color: #1d4ed8;
+}
+
+/* ── Content ────────────────────────────────────── */
+.stat-card__icon {
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.stat-card__label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1;
+}
+
+.stat-card__value {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 4px 0 2px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.stat-card__sub {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 500;
+  margin: 0;
+}
